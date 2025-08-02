@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Intermediate HTML, CSS, and JavaScript Learning</title>
+<style>
+  
+  body {
+    font-family: Arial, sans-serif;
+    font-style: italic;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    font-style: italic;
+  }
+  
+  nav {
+    display: flex;
+    background-color: #2a9d8f;
+    padding: 1rem;
+    justify-content: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: bold;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+ 
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  
+  @media (max-width: 768px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  form {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(42, 157, 143, 0.2);
+  }
+  form h2 {
+    margin-top: 0;
+    color: #264653;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-style: italic;
+  }
+  input[type="submit"] {
+    background-color: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-style: italic;
+    font-weight: bold;
+  }
+  input[type="submit"]:hover {
+    background-color: #21867a;
+  }
+  
+  #todo-section {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(42, 157, 143, 0.2);
+  }
+  #todo-section h2 {
+    margin-top: 0;
+    color: #264653;
+  }
+  #todo-form input[type="text"] {
+    width: 70%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-style: italic;
+  }
+  #todo-form button {
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    background-color: #2a9d8f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-style: italic;
+    font-weight: bold;
+  }
+  #todo-form button:hover {
+    background-color: #21867a;
+  }
+  ul#todo-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+  }
+  ul#todo-list li {
+    background-color: #e9f5f2;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-style: italic;
+  }
+  ul#todo-list li button {
+    background-color: #e76f51;
+    border: none;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-style: italic;
+  }
+  ul#todo-list li button:hover {
+    background-color: #c94f3f;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#contact-form">Contact Form</a>
+  <a href="#todo-section">To-Do List</a>
+</nav>
+<main>
+  <section id="contact-form">
+    <form id="form" novalidate>
+      <h2>Contact Form</h2>
+      <label for="name">Name (required):</label>
+      <input type="text" id="name" name="name" required />
+      <label for="email">Email (required):</label>
+      <input type="email" id="email" name="email" required />
+      <input type="submit" value="Submit" />
+      <p id="form-message" style="color: red; font-style: italic;"></p>
+    </form>
+  </section>
+  <section id="todo-section">
+    <h2>To-Do List</h2>
+    <form id="todo-form">
+      <input type="text" id="todo-input" placeholder="Add a new task" />
+      <button type="button" id="add-todo">Add</button>
+    </form>
+    <ul id="todo-list"></ul>
+  </section>
+</main>
+<script>
+ 
+  const form = document.getElementById('form');
+  const formMessage = document.getElementById('form-message');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    formMessage.textContent = '';
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+
+    if (!name) {
+      formMessage.textContent = 'Name is required.';
+      return;
+    }
+    if (!email) {
+      formMessage.textContent = 'Email is required.';
+      return;
+    }
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      formMessage.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    formMessage.style.color = 'green';
+    formMessage.textContent = 'Form submitted successfully!';
+    form.reset();
+  });
+
+ 
+  const todoInput = document.getElementById('todo-input');
+  const addTodoBtn = document.getElementById('add-todo');
+  const todoList = document.getElementById('todo-list');
+
+  function createTodoItem(text) {
+    const li = document.createElement('li');
+    li.textContent = text;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.setAttribute('aria-label', 'Remove task');
+    removeBtn.addEventListener('click', () => {
+      todoList.removeChild(li);
+    });
+
+    li.appendChild(removeBtn);
+    return li;
+  }
+
+  addTodoBtn.addEventListener('click', () => {
+    const task = todoInput.value.trim();
+    if (task) {
+      const todoItem = createTodoItem(task);
+      todoList.appendChild(todoItem);
+      todoInput.value = '';
+      todoInput.focus();
+    }
+  });
+
+  
+  todoInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addTodoBtn.click();
+    }
+  });
+</script>
+</body>
+</html>
